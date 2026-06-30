@@ -431,24 +431,10 @@ def career_page():
             st.session_state.current_question = 0
             st.session_state.report = None
             st.rerun()
-
     with col2:
-        with st.expander("💾 Interview History"):
-            history = load_history()
-
-    if not history:
-        st.info("No saved interviews yet.")
-    else:
-        st.write(f"Total saved interviews: {len(history)}")
-
-        for i, item in enumerate(reversed(history[-5:]), start=1):
-            st.markdown("---")
-            st.write(f"**Interview {i}**")
-            st.write(f"**Name:** {item.get('name', 'N/A')}")
-            st.write(f"**Career Goal:** {item.get('career_goal', 'N/A')}")
-            st.write(f"**Date:** {item.get('date', 'N/A')}")
-
-
+        st.info(
+        "🔒 Interview history is disabled in the public demo to protect user privacy."
+    )
 init_state()
 load_css()
 navbar()
